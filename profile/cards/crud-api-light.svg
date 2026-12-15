@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="166" viewBox="0 0 440 166" font-family="Arial,sans-serif" fill="#110d0f" role="img">
+<title>CRUD API</title>
+<style>
+@keyframes drift{to{transform:translateY(-5px)}}
+@keyframes trace{to{stroke-dashoffset:-120}}
+@media (prefers-reduced-motion:no-preference){
+.lift{animation:drift 2.6s ease-in-out infinite alternate}
+.flow{animation:trace 5s linear infinite}
+}
+</style>
+<rect x=".5" y=".5" width="439" height="165" rx="18" fill="#fffafb" stroke="#eed9df"/>
+
+<g transform="translate(26 24)"><path class="lift" d="M9 7l-7 9 7 9 M23 7l7 9-7 9 M19 3l-6 26" stroke="#bd0030" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"/></g>
+<text x="26" y="98" font-size="30" font-weight="bold">CRUD API</text>
+<text x="26" y="133" font-size="18" fill="#615459">Create, read, update and delete records</text>
+<path d="M390 48l20-20m-19 0h19v19" stroke="#bd0030" stroke-width="3" fill="none"/>
+</svg>

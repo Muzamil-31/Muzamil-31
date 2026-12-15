@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" font-family="Arial,sans-serif" fill="#110d0f" role="img">
+<title>Muzamil - Software developer</title>
+<style>
+@keyframes drift{to{transform:translateY(-5px)}}
+@keyframes trace{to{stroke-dashoffset:-120}}
+@media (prefers-reduced-motion:no-preference){
+.lift{animation:drift 2.6s ease-in-out infinite alternate}
+.flow{animation:trace 5s linear infinite}
+}
+</style>
+<rect x=".5" y=".5" width="899" height="219" rx="18" fill="#fffafb" stroke="#eed9df"/>
+
+<g fill="none" stroke="#bd0030" opacity=".38"><path d="M410 210 Q530 25 685 108 T950 12"/>
+<path d="M418 210 Q537 28 685 111 T950 18"/>
+<path d="M426 210 Q544 31 685 114 T950 24"/>
+<path d="M434 210 Q551 34 685 117 T950 30"/>
+<path d="M442 210 Q558 37 685 120 T950 36"/>
+<path d="M450 210 Q565 40 685 123 T950 42"/>
+<path d="M458 210 Q572 43 685 126 T950 48"/>
+<path d="M466 210 Q579 46 685 129 T950 54"/>
+<path d="M474 210 Q586 49 685 132 T950 60"/>
+<path d="M482 210 Q593 52 685 135 T950 66"/>
+<path d="M490 210 Q600 55 685 138 T950 72"/>
+<path d="M498 210 Q607 58 685 141 T950 78"/>
+<path d="M506 210 Q614 61 685 144 T950 84"/>
+<path d="M514 210 Q621 64 685 147 T950 90"/>
+<path d="M522 210 Q628 67 685 150 T950 96"/>
+<path d="M530 210 Q635 70 685 153 T950 102"/>
+<path d="M538 210 Q642 73 685 156 T950 108"/>
+<path d="M546 210 Q649 76 685 159 T950 114"/>
+<path d="M554 210 Q656 79 685 162 T950 120"/>
+<path d="M562 210 Q663 82 685 165 T950 126"/>
+<path d="M570 210 Q670 85 685 168 T950 132"/>
+<path d="M578 210 Q677 88 685 171 T950 138"/>
+<path d="M586 210 Q684 91 685 174 T950 144"/>
+<path d="M594 210 Q691 94 685 177 T950 150"/></g>
+<g class="lift"><path d="M592 146l48-94h34l5 49 52-49h39l-49 94h-34l24-46-51 46h-9l-5-47-24 47z" fill="#dc143c"/>
+<path d="M744 146l49-94h14l-49 94z" fill="#110d0f"/></g>
+<clipPath id="face"><circle cx="62" cy="54" r="20"/></clipPath>
+<image href="data:image/png;base64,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" x="42" y="34" width="40" height="40" clip-path="url(#face)"/>
+<text x="96" y="61" font-family="monospace" font-size="19" fill="#615459">@Muzamil-31</text>
+<text x="38" y="147" font-weight="bold" font-size="74" letter-spacing="-3">Muzamil<tspan fill="#bd0030">.</tspan></text>
+<text x="43" y="186" font-size="18" letter-spacing="4" font-weight="bold" fill="#bd0030">SOFTWARE DEVELOPER</text>
+</svg>

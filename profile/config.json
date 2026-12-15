@@ -1,0 +1,9 @@
+{
+  "username": "Muzamil-31",
+  "projects": [
+    ["shopnest","ShopNest","Storefront and admin dashboard","E-commerce-Website"],
+    ["cinescope","CineScope","Movie discovery with TMDB","Cine-Scope"],
+    ["foodieexpress","FoodieExpress","Food ordering",null],
+    ["crud-api","CRUD API","Create, read, update and delete records","Crud-API"]
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="166" viewBox="0 0 440 166" font-family="Arial,sans-serif" fill="#fffafa" role="img">
+<title>FoodieExpress</title>
+<style>
+@keyframes drift{to{transform:translateY(-5px)}}
+@keyframes trace{to{stroke-dashoffset:-120}}
+@media (prefers-reduced-motion:no-preference){
+.lift{animation:drift 2.6s ease-in-out infinite alternate}
+.flow{animation:trace 5s linear infinite}
+}
+</style>
+<rect x=".5" y=".5" width="439" height="165" rx="18" fill="#0c0b0d" stroke="#382329"/>
+
+<g transform="translate(26 24)"><path class="lift" d="M1 25h30 M4 21a12 12 0 0 1 24 0z M16 9V5 M14 5h4" stroke="#ff4262" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"/></g>
+<text x="26" y="98" font-size="30" font-weight="bold">FoodieExpress</text>
+<text x="26" y="133" font-size="18" fill="#c6babe">Food ordering</text>
+
+</svg>

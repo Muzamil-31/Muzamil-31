@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="124" viewBox="0 0 900 124" font-family="Arial,sans-serif" fill="#fffafa" role="img">
+<title>GitHub statistics</title>
+<style>
+@keyframes drift{to{transform:translateY(-5px)}}
+@keyframes trace{to{stroke-dashoffset:-120}}
+@media (prefers-reduced-motion:no-preference){
+.lift{animation:drift 2.6s ease-in-out infinite alternate}
+.flow{animation:trace 5s linear infinite}
+}
+</style>
+<rect x=".5" y=".5" width="899" height="123" rx="18" fill="#0c0b0d" stroke="#382329"/>
+<g transform="translate(30 0)">
+<text y="40" font-size="18" fill="#c6babe">Public repos</text>
+<text y="86" font-weight="bold" font-size="36">22</text>
+<path class="flow" d="M0 106h160" stroke="#ff4262" stroke-width="2" stroke-dasharray="36 84"/>
+</g>
+<g transform="translate(250 0)">
+<text y="40" font-size="18" fill="#c6babe">Followers</text>
+<text y="86" font-weight="bold" font-size="36">0</text>
+<path class="flow" d="M0 106h160" stroke="#ff4262" stroke-width="2" stroke-dasharray="36 84"/>
+</g>
+<g transform="translate(470 0)">
+<text y="40" font-size="18" fill="#c6babe">Stars received</text>
+<text y="86" font-weight="bold" font-size="22">Unavailable</text>
+<path class="flow" d="M0 106h160" stroke="#ff4262" stroke-width="2" stroke-dasharray="36 84"/>
+</g>
+<g transform="translate(690 0)">
+<text y="40" font-size="18" fill="#c6babe">Forks</text>
+<text y="86" font-weight="bold" font-size="22">Unavailable</text>
+<path class="flow" d="M0 106h160" stroke="#ff4262" stroke-width="2" stroke-dasharray="36 84"/>
+</g>
+</svg>
