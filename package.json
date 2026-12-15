@@ -1,0 +1,10 @@
+{
+  "name": "muzamil-31-profile",
+  "private": true,
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs --prepare && powershell.exe -NoProfile -File profile/assets.ps1 && node profile/render.mjs",
+    "update": "npm run fetch && npm run render"
+  }
+}
+

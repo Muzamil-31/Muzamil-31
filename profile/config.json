@@ -1,9 +1,212 @@
 {
   "username": "Muzamil-31",
+  "name": "Muzamil",
+  "role": "FULL STACK DEVELOPER",
+  "location": "Tamil Nadu, India",
+  "photo": "avatar.jpg",
+  "crop": {
+    "left": 122,
+    "top": 32,
+    "width": 168,
+    "height": 168
+  },
+  "about": [
+    {
+      "message": "feat: Building ShopNest",
+      "date": "today"
+    },
+    {
+      "message": "learn: Next.js & Jest",
+      "date": "this week"
+    },
+    {
+      "message": "ship: CineScope",
+      "date": "last month"
+    }
+  ],
+  "stack": [
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Firebase",
+    "Tailwind",
+    "Redux",
+    "TanStack Query",
+    "MySQL",
+    "Prisma",
+    "Git",
+    "GitHub",
+    "Vercel",
+    "Postman"
+  ],
   "projects": [
-    ["shopnest","ShopNest","Storefront and admin dashboard","E-commerce-Website"],
-    ["cinescope","CineScope","Movie discovery with TMDB","Cine-Scope"],
-    ["foodieexpress","FoodieExpress","Food ordering",null],
-    ["crud-api","CRUD API","Create, read, update and delete records","Crud-API"]
-  ]
+    {
+      "id": "shopnest",
+      "name": "ShopNest",
+      "url": "https://github.com/Muzamil-31/E-commerce-Website",
+      "description": "A storefront with an admin dashboard.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Firebase"
+      ]
+    },
+    {
+      "id": "cinescope",
+      "name": "CineScope",
+      "url": "https://github.com/Muzamil-31/Cine-Scope",
+      "description": "Discover movies with the TMDB API.",
+      "language": "JavaScript",
+      "tags": [
+        "Node.js",
+        "Express"
+      ]
+    },
+    {
+      "id": "foodieexpress",
+      "name": "FoodieExpress",
+      "url": null,
+      "description": "A food ordering app.",
+      "language": null,
+      "tags": [
+        "Food",
+        "Ordering"
+      ]
+    },
+    {
+      "id": "crud-api",
+      "name": "CRUD API",
+      "url": "https://github.com/Muzamil-31/Crud-API",
+      "description": "Create, read, update and delete users.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    }
+  ],
+  "links": {
+    "Instagram": "https://www.instagram.com/_muza_khan/",
+    "GitHub": "https://github.com/Muzamil-31",
+    "LinkedIn": null,
+    "Email": "mailto:mdmuzamil0311@gmail.com"
+  },
+  "themes": {
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    },
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
+    }
+  },
+  "reference": {
+    "heading": "DEVELOPER PROFILE // 01",
+    "command": "$ git push origin main",
+    "status": "Everything up-to-date",
+    "marks": {
+      "JavaScript": [
+        "JS",
+        "#f7df1e",
+        "#1e1c01"
+      ],
+      "React": [
+        "",
+        "#fff",
+        "#0c1c1b"
+      ],
+      "Next.js": [
+        "N",
+        "#888",
+        "#101010"
+      ],
+      "Node.js": [
+        "JS",
+        "#56a044",
+        "#071505"
+      ],
+      "Express": [
+        "EX",
+        "#888",
+        "#111"
+      ],
+      "MongoDB": [
+        "M",
+        "#43a047",
+        "#071409"
+      ],
+      "Firebase": [
+        "F",
+        "#ffcb2b",
+        "#1d1a02"
+      ],
+      "Tailwind": [
+        "TW",
+        "#06b6d4",
+        "#03191d"
+      ],
+      "Redux": [
+        "R",
+        "#764abc",
+        "#100919"
+      ],
+      "TanStack Query": [
+        "TQ",
+        "#ff4154",
+        "#21070b"
+      ],
+      "MySQL": [
+        "SQL",
+        "#4479a1",
+        "#091012"
+      ],
+      "Prisma": [
+        "P",
+        "#8895a7",
+        "#111315"
+      ],
+      "Git": [
+        "Git",
+        "#f05032",
+        "#1e0907"
+      ],
+      "GitHub": [
+        "GH",
+        "#888",
+        "#111"
+      ],
+      "Vercel": [
+        "▲",
+        "#888",
+        "#101010"
+      ],
+      "Postman": [
+        "P",
+        "#ff6c37",
+        "#1f0e07"
+      ]
+    }
+  }
 }

@@ -3,25 +3,31 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 3 * * *"
+  push:
+    paths:
+      - "profile/**"
+      - "!profile/cards/**"
 permissions:
   contents: write
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
+      - run: npm ci
       - run: npm run update
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: pwsh -File profile/validate.ps1
-      - run: |
+      - shell: bash
+        run: |
+          git add profile/cards README.md preview.html
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/data profile/cards README.md preview.html
-          git diff --cached --quiet || git commit -m "Refresh profile cards"
+          git commit -m "Refresh profile cards"
           git push
 

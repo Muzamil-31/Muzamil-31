@@ -2,3 +2,12 @@ node_modules/
 .DS_Store
 .env
 *.tmp
+profile/data/
+/references/
+/profile/avatar.jpg
+/profile/portrait.png
+/profile/JetBrainsMono-Regular.woff2
+/profile/cards/about-dark.svg
+/profile/cards/about-light.svg
+/profile/cards/footer-dark.svg
+/profile/cards/footer-light.svg

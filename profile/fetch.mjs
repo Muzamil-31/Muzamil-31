@@ -1,27 +1,87 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 
-const file = path => new URL(path, import.meta.url);
+const file = name => new URL(name, import.meta.url);
 const { username } = JSON.parse(await readFile(file("config.json")));
-const headers = process.env.GITHUB_TOKEN ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN } : {};
-async function get(path) {
-  const response = await fetch("https://api.github.com/users/" + encodeURIComponent(username) + path,
-    { headers, signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error("GitHub returned " + response.status);
-  return response.json();
+const token = process.env.GITHUB_TOKEN;
+if (!token) {
+  console.log("No GITHUB_TOKEN. Keeping the saved public data for offline rendering.");
+  process.exit(0);
 }
-const { login, name, bio, public_repos, followers } = await get("");
-let stars = null, forks = null;
-try {
-  const repos = new Map();
-  for (let page = 1; page <= Math.ceil(public_repos / 100); page++) {
-    const batch = await get("/repos?type=owner&per_page=100&page=" + page);
-    for (const repo of batch) if (!repo.private) repos.set(repo.id, repo);
+
+async function query(source, variables) {
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify({ query: source, variables }),
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) throw new Error("GitHub GraphQL returned " + response.status);
+  const { data, errors } = await response.json();
+  if (errors?.length) throw new Error(errors.map(e => e.message).join("\n"));
+  return data;
+}
+
+const { user } = await query(`query Profile($username: String!) {
+  user(login: $username) {
+    login followers { totalCount }
+    contributionsCollection {
+      totalCommitContributions totalPullRequestContributions totalIssueContributions
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
   }
-  if (repos.size !== public_repos) throw new Error("Incomplete repository list");
-  const total = key => [...repos.values()].reduce((sum, repo) => sum + repo[key], 0);
-  stars = total("stargazers_count");
-  forks = total("forks_count");
-} catch (error) {
-  console.warn("Repository totals unavailable", error.message);
+}`, { username });
+if (user.login.toLowerCase() !== username.toLowerCase()) throw new Error("Unexpected login");
+const collection = user.contributionsCollection;
+const days = collection.contributionCalendar.weeks.flatMap(w => w.contributionDays)
+  .map(({ date, contributionCount }) => ({date, count: contributionCount}));
+const languages = new Map();
+function addLanguages(page) {
+  for (const {node, size} of page.edges) {
+    languages.set(node.name, (languages.get(node.name) ?? 0) + size);
+  }
 }
-await writeFile(file("data/profile.json"), JSON.stringify({ login, name, bio, public_repos, followers, stars, forks }, null, 2) + "\n");
+let stars = 0, forks = 0, cursor = null;
+const repos = new Set();
+do {
+  const { user: { repositories } } = await query(`query Repos($username: String!, $cursor: String) {
+    user(login: $username) {
+      repositories(first: 50, after: $cursor, ownerAffiliations: OWNER, privacy: PUBLIC) {
+        totalCount pageInfo { hasNextPage endCursor }
+        nodes {
+          id stargazerCount forkCount
+          languages(first: 50) {
+            pageInfo { hasNextPage endCursor }
+            edges { size node { name } }
+          }
+        }
+      }
+    }
+  }`, { username, cursor });
+  for (const repo of repositories.nodes) {
+    repos.add(repo.id);
+    stars += repo.stargazerCount;
+    forks += repo.forkCount;
+    let page = repo.languages;
+    addLanguages(page);
+    while (page.pageInfo.hasNextPage) {
+      const {node} = await query(`query More($id: ID!, $cursor: String!) {
+        node(id: $id) { ... on Repository { languages(first:50, after:$cursor) {
+          pageInfo { hasNextPage endCursor } edges { size node { name } }
+        } } }
+      }`, { id: repo.id, cursor: page.pageInfo.endCursor });
+      page = node.languages;
+      addLanguages(page);
+    }
+  }
+  cursor = repositories.pageInfo.hasNextPage ? repositories.pageInfo.endCursor : null;
+  if (!cursor && repos.size !== repositories.totalCount) throw new Error("Incomplete repository data");
+} while (cursor);
+
+const snapshot = {
+  login: user.login, followers: user.followers.totalCount, public_repos: repos.size,
+  commits: collection.totalCommitContributions, prs: collection.totalPullRequestContributions,
+  issues: collection.totalIssueContributions, stars, forks, days,
+  languages: Object.fromEntries([...languages].sort(([a],[b]) => a.localeCompare(b)))
+};
+await mkdir(file("data/"), { recursive: true });
+await writeFile(file("data/github.json"), JSON.stringify(snapshot, null, 2) + "\n");
