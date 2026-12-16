@@ -16,5 +16,5 @@
 }
 </style>
 <rect x="1" y="1" width="628" height="220" rx="22" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
-<g class="pop" style="--delay:690ms;"><text x="32" y="60" font-size="35" fill="#FBF3EC" text-anchor="start">CRUD API</text><text x="32" y="111" font-size="24" fill="#A98F8B" text-anchor="start">Create, read, update and delete users.</text><rect x="33" y="162" width="17" height="17" rx="3" fill="#f7df1e" /><text x="64" y="179" font-size="21" fill="#FBF3EC" text-anchor="start">JavaScript</text><text x="595" y="179" font-size="21" fill="#FF5A5E" text-anchor="end">React / Vite</text></g>
+<g class="pop" style="--delay:460ms;"><text x="32" y="60" font-size="35" fill="#FBF3EC" text-anchor="start">CRUD API</text><text x="32" y="111" font-size="24" fill="#A98F8B" text-anchor="start">Create, read, update and delete users.</text><rect x="33" y="162" width="17" height="17" rx="3" fill="#f7df1e" /><text x="64" y="179" font-size="21" fill="#FBF3EC" text-anchor="start">JavaScript</text><text x="595" y="179" font-size="21" fill="#FF5A5E" text-anchor="end">React / Vite</text></g>
 </svg>

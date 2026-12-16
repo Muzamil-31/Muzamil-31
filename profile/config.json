@@ -16,11 +16,11 @@
       "date": "today"
     },
     {
-      "message": "learn: Next.js & Jest",
+      "message": "learn: Node.js, Express & Next.js",
       "date": "this week"
     },
     {
-      "message": "ship: CineScope",
+      "message": "ship: ShopNext",
       "date": "last month"
     }
   ],
@@ -63,17 +63,6 @@
       "tags": [
         "Node.js",
         "Express"
-      ]
-    },
-    {
-      "id": "foodieexpress",
-      "name": "FoodieExpress",
-      "url": null,
-      "description": "A food ordering app.",
-      "language": null,
-      "tags": [
-        "Food",
-        "Ordering"
       ]
     },
     {
