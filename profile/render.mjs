@@ -106,33 +106,33 @@ for (const [theme, palette] of Object.entries(config.themes)) {
     return motion("light",ms,`--from:${from};--to:${to};--flash:${to===s[0]?to:ink}`);
   }
   const {heading,command,status,marks} = config.reference;
+  const {tones,...profileColors} = palette.profile;
   const word = name.toUpperCase();
   const grid = range(7,row=>range(word.length*6-1,col=>{
     const mask = parseInt(glyphs[word[Math.floor(col/6)]].slice(row*2,row*2+2),16);
     const on = col%6<5 && (mask & (16 >> (col%6)));
     const seed = parseInt(hash(`${row}-${col}`),16);
-    const tones = ["#241011","#321114","#4c1017"];
-    const color = on ? "#ff454e" : tones[(row+col)%3];
+    const color = on ? profileColors.pixel : tones[(row+col)%3];
     const attrs=motion("pixel",seed%1450,`--start:${tones[seed%3]};--end:${color}`);
     return rect(38+13.5*col,62+13.5*row,11,11,color,2,attrs);
   }));
-  const line = (x,y,str,size=10,color="#fbf3ec",anchor="start") =>
+  const line = (x,y,str,size=10,color=ink.toLowerCase(),anchor="start") =>
     `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${esc(str)}</text>`;
-  const dot = y=>rect(21.8,y-2.2,4.4,4.4,"#ff535c",2.2);
+  const dot = y=>rect(21.8,y-2.2,4.4,4.4,profileColors.dot,2.2);
   const log = about.map(({message},i)=>{
     const y=305+i*49.5;
     const split=message.indexOf(":")+1;
-    return dot(y-3)+line(32,y,message.slice(0,split),9,"#ca8283")+
+    return dot(y-3)+line(32,y,message.slice(0,split),9,profileColors.prefix)+
       line(32+5.4*(split+1),y,message.slice(split).trim(),9)+
       (i<about.length-1?rect(23.4,y+16,1.2,12,"#f44049",0):"");
   }).join("");
   const blocks=range(36,i=>rect(21+i*18.5,454,15,9,"#e1141a",1.6,motion("pop",i*42)));
   save("header",`${name} - ${role} - ${location}. ${about.map(a=>a.message).join(". ")}. ${command}. ${status}`,710,509,
-    rect(0,0,710,509,"#000",0)+rect(6.5,-1,691,511,"#140A0B",9,'stroke="#2E1A1C" stroke-width="1"')+
-    `<text x="352" y="30" font-size="9" letter-spacing="2.75" text-anchor="middle" fill="#ff656a">${esc(heading)}</text>`+
-    grid+line(352,194,role,14.75,"#fbf3ec","middle")+line(352,221,location,10,"#b49a98","middle")+
-    rect(21,248,662,1,"#302023",0)+dot(271)+line(32,274,"git log --graph",10)+log+
-    line(21,438,command,9.5,"#b49a98")+blocks+group("done",0,line(21,483,status,9.5,"#ff6969")));
+    rect(0,0,710,509,profileColors.canvas,0)+rect(6.5,-1,691,511,bg,9,`stroke="${border}" stroke-width="1"`)+
+    `<text x="352" y="30" font-size="9" letter-spacing="2.75" text-anchor="middle" fill="${profileColors.heading}">${esc(heading)}</text>`+
+    grid+line(352,194,role,14.75,ink.toLowerCase(),"middle")+line(352,221,location,10,profileColors.secondary,"middle")+
+    rect(21,248,662,1,profileColors.divider,0)+dot(271)+line(32,274,"git log --graph",10)+log+
+    line(21,438,command,9.5,profileColors.secondary)+blocks+group("done",0,line(21,483,status,9.5,profileColors.status)));
   const tiles = stack.map((label,i)=>{
     const x=[12.5,186.5,361.5,536.5][i%4], y=14.5+92*Math.floor(i/4);
     const cx=x+83;
@@ -140,10 +140,10 @@ for (const [theme, palette] of Object.entries(config.themes)) {
     const symbol=label==="React" ? rect(cx-8,y+23.5,16,16,"#895acc",1)+
       `<path transform="translate(${cx-7} ${y+24.5}) scale(0.58333)" fill="#fff" d="${logos.react}"/>` :
       `<g font-weight="700">${line(cx,y+37.5,mark,15.5,fg,"middle")}</g>`;
-    return group("tile",i*94,rect(x,y,166,84,"#000",7,'stroke="#262626" stroke-width="1"')+
-      rect(cx-20,y+11.5,40,40,tint,8)+symbol+line(cx,y+69.5,label,11,"#f1f1f1","middle"));
+    return group("tile",i*94,rect(x,y,166,84,profileColors.tile,7,`stroke="${profileColors.outline}" stroke-width="1"`)+
+      rect(cx-20,y+11.5,40,40,tint,8)+symbol+line(cx,y+69.5,label,11,profileColors.label,"middle"));
   }).join("");
-  save("stack",stack.join(", "),717,389,rect(0,0,717,389,"#000",0)+
+  save("stack",stack.join(", "),717,389,rect(0,0,717,389,profileColors.canvas,0)+
     `<g font-family="Segoe UI,Arial,sans-serif" font-weight="600">${tiles}</g>`);
   const sample = (width,show) => show ? text(width-32,49,"Sample data",19,red,"end") : "";
   const metrics = [["Commits",data.commits],["PRs",data.prs],["Issues",data.issues],["Stars",data.stars],["Repos",data.public_repos]];

@@ -95,7 +95,25 @@
         "#9A1218",
         "#E1141A",
         "#FF5A5E"
-      ]
+      ],
+      "profile": {
+        "canvas": "#000",
+        "tones": [
+          "#241011",
+          "#321114",
+          "#4c1017"
+        ],
+        "pixel": "#ff454e",
+        "dot": "#ff535c",
+        "prefix": "#ca8283",
+        "heading": "#ff656a",
+        "secondary": "#b49a98",
+        "divider": "#302023",
+        "status": "#ff6969",
+        "tile": "#000",
+        "outline": "#262626",
+        "label": "#f1f1f1"
+      }
     },
     "light": {
       "card": "#FBF3EC",
@@ -108,7 +126,25 @@
         "#F08A80",
         "#E1141A",
         "#9A0B10"
-      ]
+      ],
+      "profile": {
+        "canvas": "#fff",
+        "tones": [
+          "#f9e5e7",
+          "#f7dadd",
+          "#f5cdd1"
+        ],
+        "pixel": "#ce1229",
+        "dot": "#ce1229",
+        "prefix": "#983145",
+        "heading": "#9a0b10",
+        "secondary": "#7a5e5a",
+        "divider": "#ead3cc",
+        "status": "#9a0b10",
+        "tile": "#f6f8fa",
+        "outline": "#d1d9e0",
+        "label": "#1f2328"
+      }
     }
   },
   "reference": {
