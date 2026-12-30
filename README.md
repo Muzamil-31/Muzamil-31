@@ -2,9 +2,9 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img width="100%" src="profile/cards/stack-light.svg" alt="JavaScript, React, Next.js, Node.js, Express, MongoDB, Firebase, Tailwind, Redux, TanStack Query, MySQL, Prisma, Git, GitHub, Vercel, Postman"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commits 138, PRs 6, Issues 1, Stars 0, Repos 25, followers 0"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Languages JavaScript 69%, HTML 12%, CSS 10%, TypeScript 9%, PowerShell 0%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commits 140, PRs 6, Issues 1, Stars 0, Repos 26, followers 0"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Languages HTML 47%, JavaScript 42%, CSS 6%, TypeScript 5%, PowerShell 0%"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="180 contributions, current streak 1, longest streak 5"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="183 contributions, current streak 2, longest streak 5"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img width="100%" src="profile/cards/projects-light.svg" alt="Featured projects"></picture></p>
 
